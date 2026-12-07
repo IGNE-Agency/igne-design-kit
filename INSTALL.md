@@ -9,6 +9,17 @@ running it for them.
 A design workflow: a specification (`SPEC.md`), a few always-on rules (`rules/`), and skills (`skills/`)
 that carry it out. It is plain files. Nothing runs in the background and nothing is sent anywhere.
 
+## The short way
+
+If you can run shell commands, this one line does steps 1 to 3 below; then continue at step 4:
+
+```
+curl -fsSL https://raw.githubusercontent.com/IGNE-Agency/igne-design-kit/main/install.sh | sh
+```
+
+It links the skills into the skills folders it recognises. If yours is not among them, run it with
+`IGNE_SKILLS_DIR=<your skills folder>` set, or do step 3 by hand.
+
 ## Steps
 
 1. **Git.** Check `git --version`. Missing on macOS: run `xcode-select --install` and tell the designer a

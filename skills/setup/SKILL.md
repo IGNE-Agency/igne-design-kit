@@ -98,7 +98,7 @@ up its folder."* Then stop; do not start a task they did not ask for.
 - **Kit update** → at most once a week (keep the date of the last check in the profile's *Tools* table),
   run `git -C ~/.igne-design/kit fetch` and compare with what is installed. If the kit has a newer
   version, say so in one line with what changed (the spec's version line and the commit titles) and
-  offer to update: `git -C ~/.igne-design/kit pull --ff-only`. Never update without a yes, and never in
+  offer to update: `sh ~/.igne-design/kit/install.sh` (it pulls the kit and links any new skills). Never update without a yes, and never in
   the middle of a task.
 
 - **No profile found** → another skill offers `/setup` once, and otherwise works at the Mixed level,

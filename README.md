@@ -5,11 +5,23 @@ agent that reads `AGENTS.md` and skills.
 
 ## Install
 
-Paste this to your AI agent:
+Open the Terminal app, paste this line and press Enter:
 
-> Install the IGNE design kit from https://github.com/IGNE-Agency/igne-design-kit — follow its INSTALL.md.
+```sh
+curl -fsSL https://raw.githubusercontent.com/IGNE-Agency/igne-design-kit/main/install.sh | sh
+```
 
-It fetches the kit, makes the skills available, and asks you a few questions about how you like to work.
+Then open your AI agent, start a new session and type `/setup`. It asks a few questions about how you
+like to work; about five minutes.
+
+- **Update:** run the same line again. The kit also checks for a newer version about once a week and
+  offers to update.
+- **Remove:** `sh ~/.igne-design/kit/install.sh uninstall`. Your profile and preferences are kept.
+- **What it does:** fetches the kit into `~/.igne-design/kit` and links its skills into your agent's skills
+  folder. No administrator password, nothing runs in the background, nothing is sent anywhere. You can
+  read [`install.sh`](install.sh) first.
+- **Prefer to let your AI do it?** Paste this to your agent: *Install the IGNE design kit from
+  https://github.com/IGNE-Agency/igne-design-kit — follow its INSTALL.md.*
 
 ## Status
 
@@ -21,7 +33,8 @@ In progress. Everything here is a draft that has not been used on real work in t
 
 | Path | What |
 |---|---|
-| `INSTALL.md` | How an AI agent installs and updates the kit |
+| `install.sh` | The install command: fetch or update the kit and link its skills |
+| `INSTALL.md` | The same steps, written for an AI agent to carry out |
 | `SPEC.md` | The workflow specification (draft): stages, behaviour, token sync, conformance |
 | `rules/ALWAYS-ON.md` | The few rules that hold in every session; `/setup` writes them where they are always read |
 | `skills/setup/` | Draft skill: first-time setup, the personal profile and the preference log |
