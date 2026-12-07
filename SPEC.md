@@ -1,6 +1,6 @@
 # IGNE design workflow — specification
 
-> **Draft 0.15 · 2026-12-07.** Not in force yet. This is the single definition of how design work runs at
+> **Draft 0.16 · 2026-12-07.** Not in force yet. This is the single definition of how design work runs at
 > IGNE: the stages, where things live, how behaviour is specified, and how Figma and code stay in step.
 > Skills are **procedures** that carry out this spec and cite it by section; they do not define rules of
 > their own. Where a skill and this spec disagree, the spec wins and the skill gets fixed.
@@ -255,7 +255,7 @@ including IGNE Sync.
 | Types | Only DTCG types: `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, `number`, and the composites `typography`, `shadow`, `border`, `strokeStyle`, `transition`, `gradient` |
 | References | A token that points at another uses an alias (`"{color.brand.primary}"`), never a copied value |
 | Descriptions | `$description` holds the token's human label and its intended use |
-| Extra data | Under `$extensions`, key `nl.igne.sync`. Tools must keep extension data they do not understand |
+| Extra data | Under `$extensions`, key `nl.igne.sync`, for everything of ours: the Figma id and name, a calculation, a blur. Tools must keep extension data they do not understand |
 
 **Mapping Figma to the token file.** The file mirrors what the designer built; it does not impose a
 structure.
@@ -268,16 +268,57 @@ structure.
 | Mode (*Licht*, *Donker*, *Compact*) | Its own token file, listed as a context in the resolver file |
 | Text style | `typography` token |
 | Shadow effect style | `shadow` token |
-| Variable scope | Decides the unit (`px`/`rem`, unitless, 0–1) |
+| Variable scope | Decides the type and unit: sizes are a `dimension` in `px` or `rem` (a project setting); opacity is a `number` from 0 to 1; weights and line heights are unitless |
 
 - **Two names per token.** The designer's name lives in Figma, the developer's name is the path in the
   token file. They are linked by Figma's variable id, stored in `$extensions`. Either side renames
-  without breaking the other.
+  without breaking the other:
+  ```json
+  "color": { "brand": { "primary": {
+    "$type": "color",
+    "$value": "{palette.green.550}",
+    "$description": "Main brand colour: primary buttons, links, focus",
+    "$extensions": { "nl.igne.sync": { "figmaId": "VariableID:16563:1182", "figmaName": "Colours/Brand colour" } }
+  }}}
+  ```
 - **Recommended for a new file**, not required: a hidden primitive collection (`Ref`) and semantic
   collections that alias it (`Sys · Color`, `Sys · Scale`). Design with semantic tokens only.
 - **Direction follows the source of truth.** Code-led: code → token file → Figma, and a designer's
-  proposed change travels as a reviewed proposal (a design PR), never as a direct edit. Figma-led:
+  proposed change travels as a pull request that developers review, never as a direct edit. Figma-led:
   Figma → token file.
+- **Calculated values are allowed, per product.** A product may derive tokens from others (a colour ramp
+  from its middle step, a tint from a hue). The rule is stored with the token under `nl.igne.sync`
+  (`"derive": …`); the derived tokens are read-only in Figma and recalculated on the code side. A
+  product without such rules has none.
+
+**Each side reviews its own work.** The sync carries changes across; it does not make one discipline
+approve the other.
+
+- A designer's token change reaches a code-led codebase as a pull request. Developers review it like any
+  other change to their code.
+- A developer's change is **not** reviewed or approved by designers. There is no design review step, no
+  approval page and no check that blocks a merge. The next time a designer opens IGNE Sync it shows
+  what changed in code; if something looks wrong, they raise it the ordinary way.
+- Component tracking is information: which components exist on each side and which are paired. It
+  carries no verdict and blocks nothing.
+
+**The project settings file.** Each synced codebase has one `igne-sync.json` at its root. It holds
+everything that is a choice of the project rather than a fact about a token:
+
+| Setting | Says |
+|---|---|
+| Figma file | Which file this codebase syncs with |
+| Token files | Where the token files and the resolver file are |
+| Units | Whether sizes are written in `px` or `rem` |
+| Prefix | The prefix of the generated CSS variables |
+| Themes | How each theme appears in code, for example *Light* as the default and *Dark* under `[data-theme="dark"]` and `prefers-color-scheme: dark` |
+| Rules | The product's calculation rules, if any |
+
+**From token files to code.** A generator turns the token files and the settings into what the
+codebase uses: CSS variables per theme, type classes, shadows. It ships in IGNE's front-end template,
+so a new project has it from the start; an older project adopts it or keeps its own script, as long as
+the token files stay in this format. The same prefix and names are written back to Figma as each
+variable's code syntax, so Dev Mode shows the real variable name.
 
 **Themes.** Every product can have themes (light and dark, compact, a client's brand). They are stored
 as **one token file per mode, plus a resolver file that only points at them**:
@@ -307,8 +348,9 @@ and accept.
 spring type. An overshoot curve is still a `cubicBezier`; a true physics spring is stored under
 `$extensions` with a `cubicBezier` fallback as the value.
 
-**Outside the format today:** blur effects and component structure. Blur goes under `$extensions` ⚠️.
-Components are tracked, not synced: each side shows what the other has, and a person adopts or adjusts.
+**Outside the format today:** blur effects and component structure. A blur is stored under
+`nl.igne.sync` on a `dimension` token that holds its radius. Components are tracked, not synced: each side
+shows what the other has, and a person adopts or adjusts.
 
 **Component rules — planned, not built.** Tokens say what a value is. They do not say when a component
 is the right one, how it may be combined, or how it behaves. Those rules are part of the design system
@@ -321,7 +363,7 @@ and travel to the code like tokens do.
 | Where it ends up | In the product's codebase, as one readable file per component next to the tokens, so developers and coding agents read and follow the same rules |
 | One source | The implementation card (§7) is the behaviour part of the same record. The card in Figma and the file in code are both produced from it, never written twice |
 | Linked by | The Figma component's key, like the variable id for tokens. Either side renames without breaking the link |
-| Direction | Rules are design intent, so the designer writes them in both modes. Code-led: a change reaches the codebase as a reviewed proposal (a design PR), like any other design change |
+| Direction | Rules are design intent, so the designer writes them in both modes. Code-led: a change reaches the codebase as a pull request that developers review, like a token change |
 
 This replaces the earlier position that written guidelines are developer-owned and outside IGNE Sync.
 Still to work out before it is built: the file format, how live examples in code relate to the rules,
@@ -332,7 +374,8 @@ workflow and it is installed as a **development plugin**: `setup` walks the desi
 it in Figma desktop. No Figma plan requirement, and IGNE controls when it changes. Because nothing
 updates it automatically, the workflow checks the installed version against the shipped one at the
 start of any token work, and at most once a week otherwise, and offers the update steps when it is
-behind.
+behind. The plugin carries a
+version number that the workflow can read.
 
 ## 9. Conformance and done
 
@@ -414,4 +457,4 @@ kit does not rely on anyone remembering to update:
 | 1 | Component rules (§8): file format and location in the codebase | Markdown with a small header (name, Figma component key, status), one file per component |
 | 2 | Component rules: what happens to guidelines a codebase already has (some have developer-written pages with live examples) | Keep them; link each to its component record, do not import or overwrite |
 
-One fact is still to verify: how blur effects are stored (§8).
+| 3 | Variables that live in a shared Figma library file, used by several product files | Sync the library file only; product files read from it |
