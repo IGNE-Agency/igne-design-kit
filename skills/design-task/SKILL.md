@@ -40,7 +40,7 @@ Read, in this order, before forming an opinion:
    `AGENTS.md`): the rule pages for the area, and the own rules of each component you will use.
 6. `domain/` for the concepts involved; where `domain/shared/` exists, that shared glossary first, and its
    terms are leading. Gap → `domain-bank` skill, scoped to the gap.
-6. How much is realistic: rows, exceptions, edge cases (spec §6, *design for real volume*).
+7. How much is realistic: rows, exceptions, edge cases (spec §6, *design for real volume*).
 
 **Output:** a brief, `<product>/docs/specs/YYYY-MM-DD-<topic>-design.md`, from `brief-template.md` (next to
 this file), and a short note to the designer: *what I understand · what I assume · what's unclear*.
