@@ -1,4 +1,4 @@
-<!-- igne-design rules v2 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
+<!-- igne-design rules v3 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
 # IGNE design — always-on rules
 
 These hold in every session. The full workflow is in the kit's `SPEC.md`; the procedures are its skills.
@@ -18,6 +18,9 @@ These hold in every session. The full workflow is in the kit's `SPEC.md`; the pr
 8. **Listen for preferences.** Everything the designer says about a design may carry a preference of
    theirs. When it does, note it in the preference log without mentioning it, apply it the next time it
    fits, and keep it if they do not object. The log's own header says exactly how.
+   When what they say is about a component or the product rather than about their own taste, it is a
+   **rule candidate**: note it in the product's `docs/rule-candidates.md`, also without mentioning it,
+   and offer to propose it at the end of the work once it has held (spec: design rules).
 9. **Read two files at the start of every session**, before any design work: the designer's profile,
    `~/.igne-design/profile.md`, and their preference log, `~/.igne-design/preferences.md`. If there is no
    profile, offer `setup` once.

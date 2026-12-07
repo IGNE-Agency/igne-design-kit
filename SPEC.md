@@ -1,6 +1,6 @@
 # IGNE design workflow — specification
 
-> **Draft 0.16 · 2026-12-07.** Not in force yet. This is the single definition of how design work runs at
+> **Draft 0.17 · 2026-12-07.** Not in force yet. This is the single definition of how design work runs at
 > IGNE: the stages, where things live, how behaviour is specified, and how Figma and code stay in step.
 > Skills are **procedures** that carry out this spec and cite it by section; they do not define rules of
 > their own. Where a skill and this spec disagree, the spec wins and the skill gets fixed.
@@ -352,22 +352,63 @@ spring type. An overshoot curve is still a `cubicBezier`; a true physics spring 
 `nl.igne.sync` on a `dimension` token that holds its radius. Components are tracked, not synced: each side
 shows what the other has, and a person adopts or adjusts.
 
-**Component rules — planned, not built.** Tokens say what a value is. They do not say when a component
-is the right one, how it may be combined, or how it behaves. Those rules are part of the design system
-and travel to the code like tokens do.
+**Design rules.** Tokens say what a value is. They do not say when a component is the right one, how it
+may be combined, or what it must never do. Those rules are part of the design system. Designers rarely
+sit down to write them, so the workflow gathers them the way it gathers preferences: quietly, from the
+work.
 
-| | Rule |
+*Where rules live.* One place per product, named in its `AGENTS.md` (`Design rules: …`):
+
+| Product | Rules live in |
 |---|---|
-| What | One record per component: what it is for; when to use it and when not; its parts and variants; content rules (length, tone, wording); behaviour (§7); accessibility |
-| Who writes it | The designer, on the **web side of IGNE Sync**: by hand, or worked out with AI and then reviewed. The designer owns the wording |
-| Where it ends up | In the product's codebase, as one readable file per component next to the tokens, so developers and coding agents read and follow the same rules |
-| One source | The implementation card (§7) is the behaviour part of the same record. The card in Figma and the file in code are both produced from it, never written twice |
-| Linked by | The Figma component's key, like the variable id for tokens. Either side renames without breaking the link |
-| Direction | Rules are design intent, so the designer writes them in both modes. Code-led: a change reaches the codebase as a pull request that developers review, like a token change |
+| Code-led, built on a design system that documents its rules | That codebase: the system's rule pages and each component's own page. The codebase's format and its way of changing a rule apply |
+| Any other | The product's `AGENTS.md` for rules about the whole product, and each component's description in Figma for rules about that component |
 
-This replaces the earlier position that written guidelines are developer-owned and outside IGNE Sync.
-Still to work out before it is built: the file format, how live examples in code relate to the rules,
-and what happens when the code already has guidelines of its own.
+A rule is read before designing with the component it is about, and it ranks as the product's own
+system: above the designer's preferences and the kit's defaults (§2).
+
+*Two ways a rule changes.* Both end in the same place, a proposal the designer has seen and agreed to.
+
+| | How |
+|---|---|
+| **When the designer wants to** | Per component, in IGNE Sync: the component's rules are shown next to it, and the designer changes the wording or adds a rule, by hand or with AI. Without IGNE Sync they simply say it: "change the rule for the banner" |
+| **When the agent notices** | While working, the agent listens for decisions that are about the component or the product rather than about this one frame, and notes them as *rule candidates*. When one has held, it offers to propose it |
+
+*Noticing.* Something is a rule candidate when the designer:
+
+- makes the same decision about a component a second time;
+- corrects the agent on something the rules do not cover;
+- accepts a design that goes against a written rule, on purpose. The rule may be out of date;
+- gives a reason that would hold for every use of the component ("a banner never has two actions,
+  because then neither is the next step").
+
+A remark about their own taste is a preference (§2), not a rule. The test: would another designer on
+this product have to follow it?
+
+*From candidate to proposal.* Candidates are noted in `<product>/docs/rule-candidates.md`, with the
+designer's words, the frame, and the date, without mentioning it. Then:
+
+- A candidate is offered **once it has held**: it was applied again and the designer left it alone, or
+  the designer stated it as a decision.
+- It is offered **at the end of a piece of work**, never in the middle: one line per candidate, at most
+  three at a time, most useful first. "This looks like a rule for the banner: *never two actions*.
+  Propose it?"
+- **Yes** → the agent writes the proposal. **Not now** → it stays a candidate and is not offered again
+  until it comes up again in the work. **No** → it is removed.
+- Nothing is ever sent without the designer's yes to that proposal.
+
+*A proposal* states one rule as a sentence, why it beat the alternative, one example that passes and
+one that fails (described, or as a link to the frames), and the frame or comment that prompted it. It
+is written in the words of roles, not of code. Where the codebase has its own bar for a rule, that bar
+applies. The designer writes the wording; whoever owns the examples and the code adds those.
+
+*Delivery.* Code-led: a pull request on the codebase that holds the rules, opened through IGNE Sync,
+reviewed by the people who own that codebase. Until IGNE Sync does this, the proposal is saved in
+`<product>/docs/rule-proposals/` and the designer passes it on. Otherwise: the agent makes the change in
+the product's `AGENTS.md` or the component's description once the designer agrees, and logs a §.
+
+The implementation card (§7) is the behaviour part of a component's rules. Where the rules live in a
+codebase, the card's content is proposed there the same way.
 
 **IGNE Sync** is the Figma plugin and service that carries out this section. Its source ships with this
 workflow and it is installed as a **development plugin**: `setup` walks the designer through importing
@@ -454,7 +495,5 @@ kit does not rely on anyone remembering to update:
 
 | # | Question | Leaning |
 |---|---|---|
-| 1 | Component rules (§8): file format and location in the codebase | Markdown with a small header (name, Figma component key, status), one file per component |
-| 2 | Component rules: what happens to guidelines a codebase already has (some have developer-written pages with live examples) | Keep them; link each to its component record, do not import or overwrite |
-
-| 3 | Variables that live in a shared Figma library file, used by several product files | Sync the library file only; product files read from it |
+| 1 | Design rules: how IGNE Sync shows and edits a component's rules, for a codebase that keeps them as pages with live examples | Show the rule sentences and prose; edit prose only; examples stay with the codebase's owners |
+| 2 | Variables that live in a shared Figma library file, used by several product files | Sync the library file only; product files read from it |

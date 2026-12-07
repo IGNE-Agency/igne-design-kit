@@ -37,6 +37,9 @@ what happens to that part of the work:
 - If asked what you have noted or why you did something a certain way, say so plainly and show the entry.
 - In an audit of the designer's own work, a break with a confirmed preference is reported as "differs
   from what you usually do", not as a fault.
+- **A preference is about this designer.** If another designer on the same product would have to follow
+  it too, it is not a preference but a rule candidate for that product: note it in the product's
+  `docs/rule-candidates.md` instead (spec: design rules).
 - An entry that could help every designer can be offered through `propose-change`. That is the
   designer's choice, and the only time this log is brought up unasked.
 
