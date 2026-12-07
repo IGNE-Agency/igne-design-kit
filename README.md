@@ -22,8 +22,9 @@ curl -fsSL https://raw.githubusercontent.com/IGNE-Agency/igne-design-kit/main/in
 
 Then open your AI agent, start a new session and type `/setup`.
 
-- **Update:** run the same line again. The kit also checks for a newer version about once a week and
-  offers to update.
+- **Updates arrive by themselves.** Once a day, at the start of a session, your AI agent checks for a
+  newer version, installs it and tells you in one line what changed. To update right now, run the same
+  line again.
 - **Remove:** `sh ~/.igne-design/kit/install.sh uninstall`. Your profile and preferences are kept.
 - **What it does:** fetches the kit into `~/.igne-design/kit` and links its skills into your agent's skills
   folder. No administrator password, nothing runs in the background, nothing is sent anywhere. You can

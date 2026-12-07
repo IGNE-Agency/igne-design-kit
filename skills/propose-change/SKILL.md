@@ -54,5 +54,5 @@ When a proposal arrives:
 3. **Apply an accepted one in one change:** the spec and every skill that restates or relies on it,
    together. Raise the spec's version; add the trap to `figma-build/gotchas.md` if it is one.
 4. **Check the rest still agrees:** search the kit for the old wording.
-5. **Publish** through a pull request. Each designer's kit offers the update at its next weekly check; if the
+5. **Publish** through a pull request. Each designer's kit picks it up within a day, by itself; if the
    always-on rules changed, raise their version too, so `setup` offers the refresh.

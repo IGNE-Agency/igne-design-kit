@@ -1,4 +1,4 @@
-<!-- igne-design rules v1 — written by /setup; refreshed by /setup when the kit has a newer version -->
+<!-- igne-design rules v2 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
 # IGNE design — always-on rules
 
 These hold in every session. The full workflow is in the kit's `SPEC.md`; the procedures are its skills.
@@ -21,3 +21,8 @@ These hold in every session. The full workflow is in the kit's `SPEC.md`; the pr
 9. **Read two files at the start of every session**, before any design work: the designer's profile,
    `~/.igne-design/profile.md`, and their preference log, `~/.igne-design/preferences.md`. If there is no
    profile, offer `setup` once.
+10. **Keep the kit current.** At the start of every session, before other work, run
+    `sh ~/.igne-design/kit/install.sh update`. It checks at most once a day and usually prints nothing.
+    If it reports an update, tell the designer in one line what changed and carry on; if it says the
+    always-on rules were refreshed, read them again first. If the command cannot run, carry on and say
+    so once.
