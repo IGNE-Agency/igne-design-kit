@@ -1,6 +1,6 @@
 # IGNE design workflow — specification
 
-> **Draft 0.14 · 2026-12-07.** Not in force yet. This is the single definition of how design work runs at
+> **Draft 0.15 · 2026-12-07.** Not in force yet. This is the single definition of how design work runs at
 > IGNE: the stages, where things live, how behaviour is specified, and how Figma and code stay in step.
 > Skills are **procedures** that carry out this spec and cite it by section; they do not define rules of
 > their own. Where a skill and this spec disagree, the spec wins and the skill gets fixed.
@@ -390,9 +390,22 @@ In the kit: all of the above except `tokens`, which waits for IGNE Sync.
   section it touches, the suggested wording, and what it would change for others. The designer sends
   that text to the owner themselves; the skill does not post anywhere.
 - The owner decides, edits the spec and the skills together, and raises the version at the top. Each
-  designer's copy of the kit checks for a newer version about once a week and offers to update.
+  designer's copy of the kit updates itself within a day (below).
 - A rule changed in the moment by a designer for their own work is fine; it becomes everyone's rule only
   through a proposal.
+
+**How a change reaches everyone.** A fix is only a fix once it is on every designer's machine, so the
+kit does not rely on anyone remembering to update:
+
+- The kit is installed as a copy of its repository, and every skill is linked to that copy, not copied.
+- An always-on rule has the agent run the kit's update check at the start of each session. The check
+  runs at most once a day, takes the latest version, links new skills and refreshes the always-on rules
+  where `setup` wrote them. It is silent when nothing changed and says in one line what did.
+- It never blocks work: with no connection it skips and tries again next session.
+- Only the owner can change the repository, and only through a reviewed change. That matters because
+  every designer's agent follows what the kit says.
+- The profile, the preference log and everything in the designer's own folders are never touched by an
+  update.
 
 ## 12. Open
 

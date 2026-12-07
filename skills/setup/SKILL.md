@@ -80,9 +80,13 @@ thing: *"Is there a row you want different?"* Change the rows they name. Most wi
    instructions file next to it. Only if the agent in use turns out not to load `AGENTS.md` (ask it what
    it has loaded), add a one-line file in its own format that points at `AGENTS.md`.
 
-   If the target file already exists, add the block between `<!-- igne-design:start -->` and
-   `<!-- igne-design:end -->` and leave everything else untouched. On a later run, replace only what is
-   between the markers.
+   Always put the block between `<!-- igne-design:start -->` and `<!-- igne-design:end -->`, each on a
+   line of its own, also in a new file, and leave everything outside the markers untouched. The import
+   lines and anything personal go **outside** the markers: what is between them is replaced whenever
+   the kit's rules change.
+
+   Then record where the block is, so the kit's update check can keep it current: write the full path
+   of each file that holds the block to `~/.igne-design/rules-targets`, one per line.
 4. **Git**, design-folder mode only: if the folder is not a repository, `git init`, add a `.gitignore`
    (`.DS_Store`), and make a first commit. No remote, no account. Per-product folders get this from
    `new-project`.
@@ -95,15 +99,10 @@ up its folder."* Then stop; do not start a task they did not ask for.
 
 ## Later runs by other skills
 
-- **Kit update** → at most once a week (keep the date of the last check in the profile's *Tools* table),
-  run `git -C ~/.igne-design/kit fetch` and compare with what is installed. If the kit has a newer
-  version, say so in one line with what changed (the spec's version line and the commit titles) and
-  offer to update: `sh ~/.igne-design/kit/install.sh` (it pulls the kit and links any new skills). Never update without a yes, and never in
-  the middle of a task.
+- **Kit update** → not setup's job. Always-on rule 10 runs `install.sh update` at the start of each
+  session; it pulls the kit, links new skills and refreshes the rules block where setup wrote it.
 
 - **No profile found** → another skill offers `/setup` once, and otherwise works at the Mixed level,
   asking only at real forks.
-- **Rules block older than the kit's** (compare the version in the first line of the block with
-  `rules/ALWAYS-ON.md`) → offer to refresh it. The profile and the log are never touched by a refresh.
 - **Tool check** → the IGNE Sync version is checked at the start of token work and at most once a week
   (spec §8).

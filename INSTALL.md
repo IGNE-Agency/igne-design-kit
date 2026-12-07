@@ -53,5 +53,6 @@ It links the skills into the skills folders it recognises. If yours is not among
 
 ## Updating
 
-`setup` checks for a newer version about once a week and offers to update. To update on request:
-`git -C ~/.igne-design/kit pull --ff-only`, then tell the designer what changed.
+The kit keeps itself current. Always-on rule 10 has you run `sh ~/.igne-design/kit/install.sh update` at the
+start of each session: it checks at most once a day, pulls the kit, links new skills, and refreshes the
+always-on rules where `setup` wrote them. To update on request, run `sh ~/.igne-design/kit/install.sh`.
