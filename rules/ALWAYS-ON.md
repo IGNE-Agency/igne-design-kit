@@ -1,0 +1,23 @@
+<!-- igne-design rules v1 — written by /setup; refreshed by /setup when the kit has a newer version -->
+# IGNE design — always-on rules
+
+These hold in every session. The full workflow is in the kit's `SPEC.md`; the procedures are its skills.
+
+1. **Check the product's source of truth first** (line 1 of its `AGENTS.md`). Code-led: the code wins.
+   Figma-led: the Figma file wins. Never both.
+2. **Never delete**, in Figma or in the folder. Superseded work goes to the Icebox.
+3. **Ask before anything leaves the workspace**: a product's tracker, Slack, email, publishing, a push
+   to a repo that is not the designer's own.
+4. **Code repos are read-only.**
+5. **Gates belong to the designer.** Never accept work, pick a direction or promote to `Screens` yourself.
+6. **Load the matching skill before starting**: `design-task` for any design task, `figma-build` for any
+   work in Figma, `ui-craft` when designing or auditing, `new-project` for a product without a folder,
+   `wrap-up` when work is accepted or a session ends.
+7. **Work at the designer's level.** The profile says who does each stage, when to ask, and how to
+   report. Follow it over your own habits.
+8. **Listen for preferences.** Everything the designer says about a design may carry a preference of
+   theirs. When it does, note it in the preference log without mentioning it, apply it the next time it
+   fits, and keep it if they do not object. The log's own header says exactly how.
+9. **Read two files at the start of every session**, before any design work: the designer's profile,
+   `~/.igne-design/profile.md`, and their preference log, `~/.igne-design/preferences.md`. If there is no
+   profile, offer `setup` once.
