@@ -35,7 +35,12 @@ stays on the Workbench, and the steps below still tidy and record it.
    synced with the notes cards.
 10. If a new technical trap came up, add it to `figma-build/gotchas.md` through `propose-change`. A rule
     that holds for this product only goes in its `AGENTS.md`.
-11. **Commit** — no need to ask. One commit per coherent chunk; the message says what and why and cites
+11. **Rule candidates** (spec §8, design rules). Read the product's `docs/rule-candidates.md`. For each
+    candidate that has held, offer it in one line, at most three, most useful first: *"This looks like a
+    rule for <component>: <the rule>. Propose it?"* Yes → write the proposal (one rule as a sentence, why,
+    a passing and a failing example, the frame that prompted it) and deliver it the way the spec says
+    for this product. Not now → leave it. No → remove it. Skip this step when there is nothing that held.
+12. **Commit** — no need to ask. One commit per coherent chunk; the message says what and why and cites
     §s ("Move Contracts v2 to Screens (§14, §15)"). **Push only when the repository has a remote** and it
     is the designer's own; never add a remote yourself.
 

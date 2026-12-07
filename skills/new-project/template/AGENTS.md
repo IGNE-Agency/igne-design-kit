@@ -4,6 +4,8 @@
 
 **Domain glossary: <`<repo or path>`, linked at `domain/shared/` — leading for all terms and copy | none>**
 
+**Design rules: <`<repo>/<folder>` and each component's own page | this file and the component descriptions in Figma>**
+
 # <slug> — <Product> design workspace
 
 <One paragraph: what the product is, who uses it, what the design work is for (build / PoC / pitch).>
