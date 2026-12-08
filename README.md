@@ -72,6 +72,7 @@ You do not need to remember command names; say what you want. The names are ther
 | Design something | *"Let's work on PD-43"* · *"Redesign the invoice overview"* | `/design-task` |
 | Understand an unfamiliar domain | *"Build up the domain knowledge for this product"* | `/domain-bank` |
 | Have a design checked | *"Audit these frames"* · *"What would you improve here?"* | `/ui-craft` |
+| Have the text checked or rewritten | *"Check the copy on these screens"* · *"This reads like AI wrote it"* | `/ui-copy` |
 | Define how a component behaves | *"Work out the motion for this banner"* | `/behaviour` |
 | Tidy up an existing Figma file | *"Restructure this file"* | `/figma-restructure` |
 | Finish up | *"I accept this"* · *"Let's wrap up"* | `/wrap-up` |
@@ -177,8 +178,10 @@ and code in step: the `tokens` skill and the plugin's install guide.
 | [`rules/ALWAYS-ON.md`](rules/ALWAYS-ON.md) | The few rules the AI follows in every session |
 | [`skills/`](skills/) | The procedures, one folder per skill |
 | [`skills/ui-craft/`](skills/ui-craft/) | What makes UI good, and the habits that make it look generated |
+| [`skills/ui-copy/`](skills/ui-copy/) | How the text in a design is written and checked, and the smells that make it read as generated |
 | [`INSTALL.md`](INSTALL.md) · [`install.sh`](install.sh) | Installation, for an AI agent and as a script |
 
 The craft rules were informed by [Impeccable](https://impeccable.style) by Paul Bakaus, the interface
 skills by [Jakub Krehel](https://interfaces.dev/magazine/skills) and the UI skills by
-[Emil Kowalski](https://aiforui.dev/skills).
+[Emil Kowalski](https://aiforui.dev/skills). The copy smells started from
+[LLM UI Smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) by birep.

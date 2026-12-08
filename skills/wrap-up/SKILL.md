@@ -24,7 +24,8 @@ stays on the Workbench, and the steps below still tidy and record it.
    - **layout check** (`figma-build/layout-check.js`) on all pages — zero errors; the moves in steps 1–2
      are the usual cause;
    - the technical **audit** (`figma-build`) on the touched sections — clean;
-   - the **craft audit** (`ui-craft`) on what is being accepted — no blocking findings.
+   - the **craft audit** (`ui-craft`) on what is being accepted — no blocking findings;
+   - the **copy pass** (`ui-copy`) on what is being accepted, where its text is new or changed.
    Fix what they find, or report it when the frames are the designer's.
    *Figma-led:* a pattern accepted this session gets promoted into `Components` before the screens are final.
 7. Update `.figma/ledger.json` with new and moved IDs.

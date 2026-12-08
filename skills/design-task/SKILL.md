@@ -72,11 +72,12 @@ Skip this stage for a static screen. Use it for a flow, an interaction, or motio
 
 ## Stage 4 · First iteration
 
-Load `figma-build` and `ui-craft`.
+Load `figma-build`, `ui-craft` and `ui-copy`.
 
 **Build** (when the stage is yours). Templates first (shell, flow layout, any new pattern), then screens,
 on the **Workbench**. Several variants side by side when a direction is still open. Real content at real
-lengths. Follow the designer's preferences and try the candidates that fit, as their log says.
+lengths. Follow the designer's preferences and try the candidates that fit, as their log says. Text goes
+in by `ui-copy`: the voice comes from the product, and the brief gives the facts of a frame, not its wording.
 
 **Verify** (always, whoever built). Screenshot **every** frame touched → fix or report → re-screenshot.
 - nothing clips, overlaps or truncates by accident; copy fits at real lengths
@@ -85,6 +86,7 @@ lengths. Follow the designer's preferences and try the candidates that fit, as t
 - *Figma-led:* everything is built from `Components` instances; nothing detached
 - real-volume states exist (empty, one, many, error) where they matter
 - **`ui-craft` floor pass** on your own frames; a full **`ui-craft` audit** on frames the designer built
+- the **`ui-copy` copy pass** on every frame with new or changed text: fix your own, report the designer's
 - every frame is in the right row and column (`figma-build/layout.md`); **`layout-check.js`** has zero errors
 
 **Annotate.** A notes card under each frame, from `notes-card-template.md`. Open questions are written so

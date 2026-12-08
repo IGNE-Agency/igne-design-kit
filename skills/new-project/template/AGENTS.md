@@ -26,5 +26,9 @@ UI language: <Dutch>.
 navigation, headers, illustrations. Anything here is this product's own system: it ranks above the
 designer's preferences and the kit's craft defaults.>
 
+## Voice & copy
+<Language. Form of address (*je* / *u*). Tone in one line. Fixed terms and spellings (the glossary is leading).
+Date, amount and number formats. Code-led: the app's message files are the voice. The `ui-copy` skill reads this.>
+
 ## Product-specific notes
 <Gotchas, pending nav changes, conventions that only apply here.>
