@@ -6,6 +6,18 @@ get reached for when nothing asked. For every hit, ask: *who asked for this?* If
 The cause behind most of them is the same: decorating before deciding. A design that knows its one
 primary element, its real content and its product's visual language rarely needs any of these.
 
+## Extras
+
+The most expensive tell: function nobody asked for. Each looks helpful, together they make the product
+harder to use and to build (spec §6, *Simple on purpose*). These are taken out, not restyled.
+
+- A sort menu, a filter or a page-size control on a list that was asked for as a list.
+- One more tab, or a second place for content that already has one.
+- A "how it works" or help section, a tip, an onboarding step.
+- A search field on a screen where nothing asked for finding.
+- A second action in an empty state, a banner or a dialog.
+- Settings, shortcuts, bulk actions and exports added "for completeness".
+
 ## Layout
 
 - A grid of identical cards (icon, heading, two lines) as the structure of a page.
