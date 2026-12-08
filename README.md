@@ -50,7 +50,7 @@ work on your behalf.
 
 | # | Stage | What happens | You decide |
 |---|---|---|---|
-| 1 | **Understand** | The ticket, the existing design or code, and the domain are read. You get a short brief: what is known, what is assumed, what is unclear | That nothing blocks the direction |
+| 1 | **Understand** | The ticket, the existing design or code, and the domain are read. You get a short brief: what is known and what is missing. Nothing is assumed: you are asked, and what you cannot answer yet is parked for the team | That nothing blocks the direction |
 | 2 | **Explore** | Two or three concrete directions, with trade-offs and a recommendation | Which direction |
 | 3 | **Prototype** | Only when behaviour is the question (a flow, an interaction, motion): a clickable prototype with variants | Which variant |
 | 4 | **First iteration** | Real frames in Figma on the `Workbench` page, built from the product's components | Accept it, or give feedback for another round |

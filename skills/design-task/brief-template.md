@@ -15,12 +15,22 @@ What the user must be able to do, and how we'll know it works (one or two senten
 ## Decisions
 - Direction chosen and why (→ `DESIGN-DECISIONS.md` §N).
 
+## Inputs
+- What this task is designed from: wireframe (link + frame), ticket, client document (`docs/…`), code, glossary.
+- Answers the designer gave: YYYY-MM-DD — question → answer.
+
 ## Screens
-1. **<Screen name>** — purpose; key content; states (empty / many / error).
+Only what an input covers. Each part names its input; a part without one is parked, not listed here.
+1. **<Screen name>** — purpose; states (empty / many / error).
+   - Shows: … (← input)
+   - Asks: … (← input)
+   - Actions: … (← input)
+   - Leads to: … (← input)
 2. …
 
-## Open questions (for the ticket / product team)
-- [ ] Question — assumption used meanwhile.
+## Parked
+- Q<N> — what is left out of which screen until it is answered. The question itself is in the
+  open-questions table in `DESIGN-DECISIONS.md`.
 
 ## API-gaps (code-led) · Build notes (Figma-led)
 - Code-led: field / behaviour the design needs that the API doesn't have.
