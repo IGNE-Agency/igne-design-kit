@@ -74,7 +74,7 @@ Values are in Figma's terms: px, line height in %, letter spacing in %.
 
 ## Copy
 
-Applies in the product's language.
+Applies in the product's language. How each element is worded, and the copy pass: the `ui-copy` skill.
 
 - **Buttons say what they do**: verb and object ("Project verwijderen"), not OK, Yes or Submit.
 - **Errors say what went wrong and what to do**, next to the field. No "oops", no blame, no exclamation mark.

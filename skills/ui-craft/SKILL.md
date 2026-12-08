@@ -57,7 +57,8 @@ Never report a contrast ratio, size or gap you did not measure. What you could n
 4. **Worst-case pass.** Longest realistic text, shortest, empty, very large numbers, many rows. Report what
    clips, wraps badly or overlaps.
 5. **Tells pass.** List hits from `tells.md`, each with why it weakens this design. Skip any the brief or
-   the product asked for.
+   the product asked for. The text gets its own pass: `ui-copy` §4, on the string list rather than the
+   screenshot.
 6. **Walk it as a person.** Pick two that fit the product: someone using it for the first time; someone
    who uses it fifty times a day; someone on a keyboard or screen reader; someone in a hurry on a phone.
    Note where each would stall.

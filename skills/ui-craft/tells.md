@@ -43,6 +43,8 @@ primary element, its real content and its product's visual language rarely needs
 - Marketing voice in a working product: "seamless", "powerful", "effortless".
 - The "not X, but Y" sentence; em dashes in every line; a subtitle that restates the title.
 - Emoji as icons or as tone.
+- The rest of what makes text read as generated (leakage from the brief, a status for the normal state,
+  reassurance nobody asked for) is in `ui-copy/smells.md`.
 - Illustration made of loose shapes that depicts nothing in particular.
 
 ## Motion

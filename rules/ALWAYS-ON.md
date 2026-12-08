@@ -1,4 +1,4 @@
-<!-- igne-design rules v3 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
+<!-- igne-design rules v4 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
 # IGNE design — always-on rules
 
 These hold in every session. The full workflow is in the kit's `SPEC.md`; the procedures are its skills.
@@ -11,8 +11,8 @@ These hold in every session. The full workflow is in the kit's `SPEC.md`; the pr
 4. **Code repos are read-only.**
 5. **Gates belong to the designer.** Never accept work, pick a direction or promote to `Screens` yourself.
 6. **Load the matching skill before starting**: `design-task` for any design task, `figma-build` for any
-   work in Figma, `ui-craft` when designing or auditing, `new-project` for a product without a folder,
-   `wrap-up` when work is accepted or a session ends.
+   work in Figma, `ui-craft` when designing or auditing, `ui-copy` before writing or checking any text in a
+   design, `new-project` for a product without a folder, `wrap-up` when work is accepted or a session ends.
 7. **Work at the designer's level.** The profile says who does each stage, when to ask, and how to
    report. Follow it over your own habits.
 8. **Listen for preferences.** Everything the designer says about a design may carry a preference of

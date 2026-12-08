@@ -107,7 +107,8 @@ Run a script over the touched sections that reports:
 - text nodes with missing fonts or unstyled text
 - **Figma-led:** detached instances and local frames that duplicate a component
 Guard for `figma.mixed` and nodes without the property (see gotchas).
-This is the technical audit. The design-quality audit is the `ui-craft` skill; both must be clean (spec §9).
+This is the technical audit. The design-quality audit is the `ui-craft` skill, and the text has the copy
+check of `ui-copy` (`copy-check.js`, which also finds leftover placeholder text); all must be clean (spec §9).
 
 ## Parallel agents
 For several independent screens or components, and only when the designer works at the **Heavy** level,

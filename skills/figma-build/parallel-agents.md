@@ -19,9 +19,11 @@ Only when the designer works at the **Heavy** level (the agent builds in Figma).
 - Never create/modify variables, collections, styles, pages, templates, or anyone else's sections.
 - Bind every colour, padding, gap and radius to variables; raw numbers only for intentional geometry.
 - **Follow the code over the brief** when they disagree, and say so in the report.
+- Load `ui-copy` before writing text. The brief gives the **facts** of each frame, not its wording: its
+  sentences are not pasted onto the screen.
 - Screenshot its own work and fix it before reporting.
 - Report: IDs created, deviations from the brief, API-gaps, open questions.
 
 ## After (main agent)
-Re-lay-out the sections, run the audit across everything, fix cross-cutting inconsistencies (numbers,
-names, spacing), update the ledger, then report to the designer as one piece of work.
+Re-lay-out the sections, run the audit and the copy check across everything, fix cross-cutting
+inconsistencies (numbers, names, spacing, one word per thing), update the ledger, then report to the designer as one piece of work.

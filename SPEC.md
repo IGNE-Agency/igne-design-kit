@@ -1,6 +1,6 @@
 # IGNE design workflow — specification
 
-> **Draft 0.17 · 2026-12-07.** Not in force yet. This is the single definition of how design work runs at
+> **Draft 0.18 · 2026-12-08.** Not in force yet. This is the single definition of how design work runs at
 > IGNE: the stages, where things live, how behaviour is specified, and how Figma and code stay in step.
 > Skills are **procedures** that carry out this spec and cite it by section; they do not define rules of
 > their own. Where a skill and this spec disagree, the spec wins and the skill gets fixed.
@@ -193,7 +193,10 @@ product's visual language lives in its `AGENTS.md`.
   designing. Never design "review every row": show impact, what deviates, a lookup and an export.
 - **Auto layout, never spacer elements.** Spacing is the auto-layout gap and padding, bound to the scale.
   Different gaps in one column mean the content wants grouping. Pushed-apart items use space-between.
-- **Copy** is short, friendly, in the user's words, and uses the domain's real terms.
+- **Copy: every string is motivated.** It tells the user where they are, what happened or what to do
+  next, in their words and the domain's real terms. Short and friendly. No marketing voice, nothing said
+  twice, nothing carried over from the brief, the ticket or the build. How it is written and checked: the
+  `ui-copy` skill.
 - **One language for the whole product.** Where a product has a shared domain glossary, used by front end,
   back end, design and domain experts alike, that glossary is leading for every term and its copy.
   Design reads it, never edits it, and proposes what is missing. The product's own domain bank only
@@ -201,8 +204,9 @@ product's visual language lives in its `AGENTS.md`.
 
 **Craft.** What makes a design good in detail, and the habits that make one read as generated, are in the
 `ui-craft` skill: a measurable floor (type, colour, spacing, states, copy), a list of habits to question,
-and default motion values. It is used while designing and for auditing. It never overrides a decision
-the product or the designer has made.
+and default motion values. It is used while designing and for auditing. The text in a design has its own
+skill, `ui-copy`: where the voice comes from, how each element is worded, the copy smells, and a copy
+check. Neither overrides a decision the product or the designer has made.
 
 ## 7. Behaviour — the non-visual design
 
@@ -444,7 +448,8 @@ version number that the workflow can read.
 3. Every new component with behaviour has an implementation card (§7).
 4. The brief is current and decisions are in `DESIGN-DECISIONS.md`.
 5. The layout check has zero errors and the audit is clean (unbound colours and spacing, default layer
-   names, spacer elements, detached instances). The craft audit (`ui-craft`) has no blocking findings.
+   names, spacer elements, detached instances). The craft audit (`ui-craft`) has no blocking findings. The copy pass (`ui-copy`) is
+   done on every frame with new or changed text.
 6. It is committed (and pushed, where the repo has a remote), and the designer has a short summary: what
    changed, what to check, what is open.
 
@@ -458,6 +463,7 @@ version number that the workflow can read.
 | `design-task` | §4, all stages | Starting any design task |
 | `behaviour` | §7 | A component needs behaviour defined |
 | `ui-craft` | §6 | While designing, and to audit a design |
+| `ui-copy` | §6 | Writing or checking any text in a design |
 | `figma-build` | §5, §9 | Any work in Figma |
 | `figma-restructure` | §9 | A file does not conform |
 | `tokens` | §8 | Exporting, importing or checking the token file |
