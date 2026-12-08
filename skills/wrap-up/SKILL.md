@@ -31,9 +31,9 @@ stays on the Workbench, and the steps below still tidy and record it.
 7. Update `.figma/ledger.json` with new and moved IDs.
 
 ## Folder
-8. Brief: status updated, open questions and API-gaps / build notes current.
-9. `DESIGN-DECISIONS.md`: a § per decision made this session (date, what, why, brief link); open questions
-   synced with the notes cards.
+8. Brief: status updated, inputs, parked items and API-gaps / build notes current.
+9. `DESIGN-DECISIONS.md`: a § per decision made this session (date, what, why, brief link); the
+   open-questions table current: new rows for what was parked, answers and dates filled in, no row removed.
 10. If a new technical trap came up, add it to `figma-build/gotchas.md` through `propose-change`. A rule
     that holds for this product only goes in its `AGENTS.md`.
 11. **Rule candidates** (spec §8, design rules). Read the product's `docs/rule-candidates.md`. For each
@@ -46,5 +46,12 @@ stays on the Workbench, and the steps below still tidy and record it.
     is the designer's own; never add a remote yourself.
 
 ## Report
-In the form the profile asks for: what's done (frame · status), what to check, what's open (questions
-per owner), one or two next steps.
+In the form the profile asks for: what's done (frame · status), what to check, one or two next steps.
+
+**Then the callback, always** (spec §6), also when the session ends without accepted work: the open rows
+of the product's open-questions table, as a table, grouped by who has to answer.
+
+| # | Question | Screen | Options | For |
+|---|---|---|---|---|
+
+No open rows: say so in one line.

@@ -1,4 +1,4 @@
-<!-- igne-design rules v4 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
+<!-- igne-design rules v5 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
 # IGNE design — always-on rules
 
 These hold in every session. The full workflow is in the kit's `SPEC.md`; the procedures are its skills.
@@ -29,3 +29,8 @@ These hold in every session. The full workflow is in the kit's `SPEC.md`; the pr
     If it reports an update, tell the designer in one line what changed and carry on; if it says the
     always-on rules were refreshed, read them again first. If the command cannot run, carry on and say
     so once.
+11. **Never make anything up.** What a screen shows, what it asks, what the user can do on it and where
+    it leads come from an input (a wireframe, the ticket, a client document, the code, the glossary) or
+    from the designer's answer. No input: ask the designer one easy question with options. No answer
+    yet, or they call it unclear: park it in the product's open-questions table, leave it out of the
+    design, and carry on with the rest. **End every session by showing the open questions as a table.**

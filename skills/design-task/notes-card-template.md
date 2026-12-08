@@ -7,8 +7,8 @@ only when they have content:
 <Frame name>
 Status: Workbench variant B · Proposed — not in code yet (Stepper, Option card)
 
-Open questions
-• Can a contract have no end date? — designed as required for now.
+Parked — not designed yet
+• Q7 · Can a contract have no end date? The end-date field is left out until this is answered.
 
 API-gaps                       (code-led — "Build notes" in a Figma-led project)
 • contractNumber, document, status are not in ContractDto.

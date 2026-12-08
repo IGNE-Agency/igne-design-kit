@@ -43,16 +43,22 @@ Read, in this order, before forming an opinion:
 7. How much is realistic: rows, exceptions, edge cases (spec §6, *design for real volume*).
 
 **Output:** a brief, `<product>/docs/specs/YYYY-MM-DD-<topic>-design.md`, from `brief-template.md` (next to
-this file), and a short note to the designer: *what I understand · what I assume · what's unclear*.
-Assumptions go into the brief as open questions. Product questions do not go back to the designer:
-assume sensibly, label it, log it.
+this file), and a short note to the designer: *what I understand · what has no input yet*. The brief
+lists, per screen, what it contains and the input each part comes from.
+
+**Never assume** (spec §6, *Asking and parking*). For every gap, ask the designer one question at a time:
+multiple choice, a recommendation, and always *don't know yet*. An answer goes into the brief as an
+input. *Don't know yet*, or anything the designer calls unclear, is **parked**: a row in the
+open-questions table in `DESIGN-DECISIONS.md`, left out of the design. Then carry on with the rest. No
+input at all for the task: ask for one before anything else.
 **Gate:** nothing blocks the direction.
 
 ## Stage 2 · Explore
 
 Propose **2–3 directions** with trade-offs and a recommendation. Be concrete (layout, entry point, what
 the user sees first), not abstract. Compare them side by side, with rough layouts when that helps.
-If the designer says "just work it out", take the recommendation and continue.
+If the designer says "just work it out", take the recommendation and continue. Directions differ in
+form, never in what the screens contain: every direction carries the same content from the brief.
 
 **Output:** the directions, the chosen one recorded in the brief.
 **Gate:** the designer picks a direction.
@@ -78,23 +84,28 @@ Load `figma-build`, `ui-craft` and `ui-copy`.
 on the **Workbench**. Several variants side by side when a direction is still open. Real content at real
 lengths. Follow the designer's preferences and try the candidates that fit, as their log says. Text goes
 in by `ui-copy`: the voice comes from the product, and the brief gives the facts of a frame, not its wording.
+Build only what the brief has an input for. Something missing while building: stop on that part, ask, and
+park it if there is no answer; the frame leaves it out. An idea of your own is a question too, never a
+built thing.
 
 **Verify** (always, whoever built). Screenshot **every** frame touched → fix or report → re-screenshot.
 - nothing clips, overlaps or truncates by accident; copy fits at real lengths
 - numbers, names, codes and dates agree across **all** frames
 - *code-led:* existing UI still matches the code 1:1; new patterns are labelled "Proposed — not in code yet"
 - *Figma-led:* everything is built from `Components` instances; nothing detached
+- **nothing is made up:** every screen, field, option and action on the frame traces to an input in the
+  brief; parked parts are absent, not sketched in
 - real-volume states exist (empty, one, many, error) where they matter
 - **`ui-craft` floor pass** on your own frames; a full **`ui-craft` audit** on frames the designer built
 - the **`ui-copy` copy pass** on every frame with new or changed text: fix your own, report the designer's
 - every frame is in the right row and column (`figma-build/layout.md`); **`layout-check.js`** has zero errors
 
-**Annotate.** A notes card under each frame, from `notes-card-template.md`. Open questions are written so
-the product team can answer them without context. A new component with behaviour gets an
+**Annotate.** A notes card under each frame, from `notes-card-template.md`. What is parked for the frame is listed by its Q
+number. A new component with behaviour gets an
 **implementation card** (spec §7).
 
 **Summarise.** A designer's report in the form the profile asks for: what's done (frame · what · status),
-what to check, what's open, one or two next steps.
+what to check, one or two next steps, and **the open questions as a table** (required, every time).
 
 **Gate:** the designer accepts, or sends it back with feedback. Feedback means another round of this
 stage, not a new direction, unless they say the direction was wrong.

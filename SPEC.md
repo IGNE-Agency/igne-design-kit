@@ -1,6 +1,6 @@
 # IGNE design workflow — specification
 
-> **Draft 0.18 · 2026-12-08.** Not in force yet. This is the single definition of how design work runs at
+> **Draft 0.19 · 2026-12-08.** Not in force yet. This is the single definition of how design work runs at
 > IGNE: the stages, where things live, how behaviour is specified, and how Figma and code stay in step.
 > Skills are **procedures** that carry out this spec and cite it by section; they do not define rules of
 > their own. Where a skill and this spec disagree, the spec wins and the skill gets fixed.
@@ -108,7 +108,7 @@ The switch is logged as a decision with its date. §8 says what the switch means
 
 | # | Stage | Lives in | Output | Gate (designer) |
 |---|---|---|---|---|
-| 1 | **Understand** | Design repo | A brief with what is known, what is assumed, open questions | Nothing blocks the direction |
+| 1 | **Understand** | Design repo | A brief with what is known, what each screen contains and where that comes from, and the questions asked or parked (§6) | Nothing blocks the direction |
 | 2 | **Explore** | Chat, sketches, quick HTML | 2–3 concrete directions with trade-offs and a recommendation | Picks a direction |
 | 3 | **Prototype** | `<product>/prototypes/` | A clickable HTML prototype with the variants to compare | Picks a variant |
 | 4 | **First iteration** | Figma `Workbench` | Real frames, built from components, every state that matters | Accepts, or sends back with feedback |
@@ -125,8 +125,8 @@ The switch is logged as a decision with its date. §8 says what the switch means
 - **What lost is kept.** Rejected directions and variants move to the Icebox (§5), never deleted.
 - **Every decision at a gate is logged** in the product's `DESIGN-DECISIONS.md` as a numbered §: what was
   decided, why, the date. Notes cards and commits cite the §.
-- **Product questions do not block.** If the product team should answer it: assume sensibly, label the
-  assumption, log it as an open question in the brief and on the notes card.
+- **Questions do not block, and are never answered by guessing.** What nobody can answer yet is parked:
+  left out of the design and put in the open-questions table, while the rest goes on (§6).
 
 **Status is the page.** A section on `Workbench` is proposed, on `Screens` accepted, on an `Icebox` page
 superseded. There are no separate status labels to keep up to date.
@@ -139,7 +139,7 @@ superseded. There are no separate status labels to keep up to date.
 AGENTS.md             line 1: source of truth. Then tracker (Jira site + key, ProjectProject project, or none),
                       Figma file, page names, visual language
 README.md             what this product is, what is here
-DESIGN-DECISIONS.md   numbered § log
+DESIGN-DECISIONS.md   numbered § log, and the open-questions table (§6)
 BEHAVIOUR.md          behaviour tokens, patterns and decisions (§7). Older products: MOTION.md, renamed when next touched
 docs/specs/           one brief per task: YYYY-MM-DD-<topic>-design.md
 domain/               domain knowledge bank; domain/shared/ links the product's shared glossary, where one exists
@@ -186,6 +186,10 @@ are part of this spec by reference.
 These hold for every product and every designer. A designer's own taste lives in their profile (§2); a
 product's visual language lives in its `AGENTS.md`.
 
+- **Nothing is made up.** What a screen shows, what it asks, what the user can do on it and where it
+  leads all come from an input: a wireframe, the ticket, a client document, the code, the glossary, or
+  the designer's own answer. Where no input covers it, the agent asks. It never fills the gap itself.
+  How: *Asking and parking*, below.
 - **Real data.** Use real data where it exists: official code tables, fixtures, the app's own text.
   Anything illustrative is labelled. Never invent tariffs, codes, legal facts or client data.
 - **Consistent across frames.** Numbers, names, codes and dates agree on every frame of a flow.
@@ -207,6 +211,35 @@ product's visual language lives in its `AGENTS.md`.
 and default motion values. It is used while designing and for auditing. The text in a design has its own
 skill, `ui-copy`: where the voice comes from, how each element is worded, the copy smells, and a copy
 check. Neither overrides a decision the product or the designer has made.
+
+**Asking and parking.** Designing with AI pulls towards more: one more tab, a sort order, a help
+section. Each is sensible alone; together they make a product more complex than anyone asked for. So
+nothing enters a design without an input, and a gap is closed by a person, never by the agent.
+
+| Step | What happens |
+|---|---|
+| **Input first** | Design starts from an input. A task without one starts by getting one: the designer supplies it or describes what the screen is for and what is on it |
+| **Ask** | A gap gets one question to the designer: easy to answer, multiple choice, with a recommendation, and always the option *don't know yet*. Their answer is an input and is recorded in the brief |
+| **Park** | *Don't know yet*, or the designer calling something unclear, parks it. It is **not designed**: the frame leaves it out, and the work goes on with everything else |
+| **Table** | Every parked question is a row in the product's open-questions table |
+| **Callback** | Every session ends with the open rows, shown as a table: what to ask the team. This is required, also when nothing else is reported |
+| **Answer** | The answer goes into the row with its date, the row stays, and only then is that part designed |
+
+- **The agent's own ideas go the same way**: as a question, never as something already built. For
+  something no input asks for, the recommendation is to leave it out.
+- **What stays free:** layout, visual design, wording, motion, and the states the same content needs
+  (empty, loading, error). A state adds no content or action of its own.
+- **Example values** inside a field that has an input fall under *Real data*: real where it exists,
+  labelled where illustrative.
+
+*The open-questions table* is one per product, in `DESIGN-DECISIONS.md` under `## Open questions`:
+
+| # | Question | Screen | Options | For | Parked | Answer |
+|---|---|---|---|---|---|---|
+| Q7 | Can a supplier attach files to an answer? | Leidraad · vraag | Yes, per question · Yes, once per chapter · No | Product owner | 2026-12-08 | |
+
+Each question is written so the person in *For* can answer it without context, in one line. Briefs and
+notes cards cite the number (Q7) instead of repeating the question.
 
 ## 7. Behaviour — the non-visual design
 
@@ -443,15 +476,16 @@ version number that the workflow can read.
 
 1. Every frame was screenshotted and checked: nothing clips or overlaps, copy fits, numbers agree across
    frames, and it matches the source of truth.
-2. Every frame on `Screens` has a notes card: open questions, API gaps or build notes, data provenance,
-   § references.
+2. Every frame on `Screens` has a notes card: what is parked (by Q number), API gaps or build notes,
+   data provenance, § references.
 3. Every new component with behaviour has an implementation card (§7).
-4. The brief is current and decisions are in `DESIGN-DECISIONS.md`.
+4. The brief is current and decisions are in `DESIGN-DECISIONS.md`. Everything on the frames has an
+   input named in the brief; what has none is parked in the open-questions table, not designed (§6).
 5. The layout check has zero errors and the audit is clean (unbound colours and spacing, default layer
    names, spacer elements, detached instances). The craft audit (`ui-craft`) has no blocking findings. The copy pass (`ui-copy`) is
    done on every frame with new or changed text.
 6. It is committed (and pushed, where the repo has a remote), and the designer has a short summary: what
-   changed, what to check, what is open.
+   changed, what to check, and the open questions as a table.
 
 ## 10. Skills
 
