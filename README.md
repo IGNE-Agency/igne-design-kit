@@ -59,6 +59,11 @@ work on your behalf.
 Feedback can be short: *"too playful"*, *"doesn't fit the app"*. The AI acts on it and shows the result.
 What you did not choose is never thrown away; it moves to the `Icebox`.
 
+**Designs are kept simple on purpose.** The AI designs what you asked for and no more, and it never makes
+things up. Where something is missing it asks you; what you cannot answer yet is parked and comes back at
+the end of the session as a list of questions for the team. If you want a feature, ask for it: the AI
+does not add one because it seems useful.
+
 A small fix (a label, a spacing tweak) skips straight to stage 4.
 
 ## What you can ask for

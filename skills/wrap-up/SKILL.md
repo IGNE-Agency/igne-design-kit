@@ -46,7 +46,8 @@ stays on the Workbench, and the steps below still tidy and record it.
     is the designer's own; never add a remote yourself.
 
 ## Report
-In the form the profile asks for: what's done (frame · status), what to check, one or two next steps.
+In the form the profile asks for: what's done (frame · status), what to check, one or two next steps, and one line *Left out on purpose*: at most three extras that were not
+added (spec §6). Skip the line when there were none.
 
 **Then the callback, always** (spec §6), also when the session ends without accepted work: the open rows
 of the product's open-questions table, as a table, grouped by who has to answer.

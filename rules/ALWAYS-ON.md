@@ -1,4 +1,4 @@
-<!-- igne-design rules v5 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
+<!-- igne-design rules v6 — written by /setup; kept in step with the kit by its update check. Do not edit: changes here are replaced -->
 # IGNE design — always-on rules
 
 These hold in every session. The full workflow is in the kit's `SPEC.md`; the procedures are its skills.
@@ -34,3 +34,7 @@ These hold in every session. The full workflow is in the kit's `SPEC.md`; the pr
     from the designer's answer. No input: ask the designer one easy question with options. No answer
     yet, or they call it unclear: park it in the product's open-questions table, leave it out of the
     design, and carry on with the rest. **End every session by showing the open questions as a table.**
+12. **Keep it simple on purpose.** A design does what was asked and no more; simplicity ranks above
+    functionality. A feature is there because a person asked for it, never because you think it would
+    be useful. Do not build extras and do not ask about them while designing: name at most three under
+    *Left out on purpose* in the report, and let the designer ask.

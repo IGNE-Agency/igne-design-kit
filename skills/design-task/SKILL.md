@@ -58,7 +58,8 @@ input at all for the task: ask for one before anything else.
 Propose **2–3 directions** with trade-offs and a recommendation. Be concrete (layout, entry point, what
 the user sees first), not abstract. Compare them side by side, with rough layouts when that helps.
 If the designer says "just work it out", take the recommendation and continue. Directions differ in
-form, never in what the screens contain: every direction carries the same content from the brief.
+form, never in what the screens contain: every direction carries the same content from the brief. The
+recommendation is the simplest direction that meets the goal.
 
 **Output:** the directions, the chosen one recorded in the brief.
 **Gate:** the designer picks a direction.
@@ -85,8 +86,12 @@ on the **Workbench**. Several variants side by side when a direction is still op
 lengths. Follow the designer's preferences and try the candidates that fit, as their log says. Text goes
 in by `ui-copy`: the voice comes from the product, and the brief gives the facts of a frame, not its wording.
 Build only what the brief has an input for. Something missing while building: stop on that part, ask, and
-park it if there is no answer; the frame leaves it out. An idea of your own is a question too, never a
-built thing.
+park it if there is no answer; the frame leaves it out.
+
+**Simple on purpose** (spec §6). Build what was asked and no more. An idea of your own (a sort order, a
+filter, an extra tab, a help section, a shortcut) is an extra: do not build it and do not ask about it
+now. Keep it for *Left out on purpose* in the summary. An input that can be read two ways is read the
+smaller way.
 
 **Verify** (always, whoever built). Screenshot **every** frame touched → fix or report → re-screenshot.
 - nothing clips, overlaps or truncates by accident; copy fits at real lengths
@@ -95,6 +100,8 @@ built thing.
 - *Figma-led:* everything is built from `Components` instances; nothing detached
 - **nothing is made up:** every screen, field, option and action on the frame traces to an input in the
   brief; parked parts are absent, not sketched in
+- **nothing extra:** for every control, section and option on the frame, name who asked for it. Nobody:
+  take it out
 - real-volume states exist (empty, one, many, error) where they matter
 - **`ui-craft` floor pass** on your own frames; a full **`ui-craft` audit** on frames the designer built
 - the **`ui-copy` copy pass** on every frame with new or changed text: fix your own, report the designer's
@@ -105,7 +112,8 @@ number. A new component with behaviour gets an
 **implementation card** (spec §7).
 
 **Summarise.** A designer's report in the form the profile asks for: what's done (frame · what · status),
-what to check, one or two next steps, and **the open questions as a table** (required, every time).
+what to check, one or two next steps, **left out on purpose** (one line, at most three extras you did not add), and **the open questions as a
+table** (required, every time).
 
 **Gate:** the designer accepts, or sends it back with feedback. Feedback means another round of this
 stage, not a new direction, unless they say the direction was wrong.

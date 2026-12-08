@@ -1,6 +1,6 @@
 # IGNE design workflow — specification
 
-> **Draft 0.19 · 2026-12-08.** Not in force yet. This is the single definition of how design work runs at
+> **Draft 0.20 · 2026-12-08.** Not in force yet. This is the single definition of how design work runs at
 > IGNE: the stages, where things live, how behaviour is specified, and how Figma and code stay in step.
 > Skills are **procedures** that carry out this spec and cite it by section; they do not define rules of
 > their own. Where a skill and this spec disagree, the spec wins and the skill gets fixed.
@@ -190,11 +190,16 @@ product's visual language lives in its `AGENTS.md`.
   leads all come from an input: a wireframe, the ticket, a client document, the code, the glossary, or
   the designer's own answer. Where no input covers it, the agent asks. It never fills the gap itself.
   How: *Asking and parking*, below.
+- **Simple on purpose.** A design does what was asked and no more. Between a simpler design and one
+  that does more, the simpler one is the default: simplicity ranks above functionality. A feature is in
+  a design because a person asked for it, never because the agent thinks it would be useful. Designers
+  ask for features; the agent does not bring them.
 - **Real data.** Use real data where it exists: official code tables, fixtures, the app's own text.
   Anything illustrative is labelled. Never invent tariffs, codes, legal facts or client data.
 - **Consistent across frames.** Numbers, names, codes and dates agree on every frame of a flow.
 - **Design for real volume.** Find out how many rows, exceptions and edge cases are realistic before
-  designing. Never design "review every row": show impact, what deviates, a lookup and an export.
+  designing. Never design "review every row". What the design offers in its place (a summary, what
+  deviates, a lookup, an export) is asked, not assumed.
 - **Auto layout, never spacer elements.** Spacing is the auto-layout gap and padding, bound to the scale.
   Different gaps in one column mean the content wants grouping. Pushed-apart items use space-between.
 - **Copy: every string is motivated.** It tells the user where they are, what happened or what to do
@@ -225,8 +230,13 @@ nothing enters a design without an input, and a gap is closed by a person, never
 | **Callback** | Every session ends with the open rows, shown as a table: what to ask the team. This is required, also when nothing else is reported |
 | **Answer** | The answer goes into the row with its date, the row stays, and only then is that part designed |
 
-- **The agent's own ideas go the same way**: as a question, never as something already built. For
-  something no input asks for, the recommendation is to leave it out.
+- **The agent asks about gaps, not about extras.** A gap is something the task cannot be designed
+  without. An extra is anything else the agent thinks of: a sort order, a filter, a help section, one
+  more tab, a shortcut. Extras are not built and not asked about while designing.
+- **Extras are named once, at the end.** The report has one line, *Left out on purpose*, with at most
+  three things the agent chose not to add. The designer asks for one if they want it.
+- **Where an input can be read two ways, read it the smaller way**: fewer screens, fewer fields, fewer
+  options, fewer actions. If the difference matters, it is a gap: ask.
 - **What stays free:** layout, visual design, wording, motion, and the states the same content needs
   (empty, loading, error). A state adds no content or action of its own.
 - **Example values** inside a field that has an input fall under *Real data*: real where it exists,
