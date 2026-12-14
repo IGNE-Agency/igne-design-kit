@@ -509,6 +509,7 @@ version number that the workflow can read.
 | `ui-craft` | §6 | While designing, and to audit a design |
 | `ui-copy` | §6 | Writing or checking any text in a design |
 | `figma-build` | §5, §9 | Any work in Figma |
+| `figma-prototype` | §4 stage 3, §7 | Wiring or repairing a clickable prototype in Figma |
 | `figma-restructure` | §9 | A file does not conform |
 | `tokens` | §8 | Exporting, importing or checking the token file |
 | `wrap-up` | Stage 5, §9 | Work is accepted, or a session ends |

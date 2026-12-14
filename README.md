@@ -79,6 +79,7 @@ You do not need to remember command names; say what you want. The names are ther
 | Have a design checked | *"Audit these frames"* · *"What would you improve here?"* | `/ui-craft` |
 | Have the text checked or rewritten | *"Check the copy on these screens"* · *"This reads like AI wrote it"* | `/ui-copy` |
 | Define how a component behaves | *"Work out the motion for this banner"* | `/behaviour` |
+| Make a Figma prototype feel real | *"Wire this flow as a prototype"* · *"The prototype jumps to the top"* | `/figma-prototype` |
 | Tidy up an existing Figma file | *"Restructure this file"* | `/figma-restructure` |
 | Finish up | *"I accept this"* · *"Let's wrap up"* | `/wrap-up` |
 | Change something in the kit | *"This rule gets in my way"* | `/propose-change` |
